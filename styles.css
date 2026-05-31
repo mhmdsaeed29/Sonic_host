@@ -1,0 +1,216 @@
+:root {
+    --bg-color: #0f111a;
+    --panel-bg: #1a1d27;
+    --border-color: #2e3440;
+    --text-primary: #e5e9f0;
+    --text-secondary: #8892b0;
+    --accent: #00ffcc;
+    --accent-hover: #00ccaa;
+    --danger: #ff5555;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    overflow: hidden;
+}
+
+.app-container {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* Control Panel */
+.control-panel {
+    width: 350px;
+    background-color: var(--panel-bg);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    overflow-y: auto;
+    z-index: 10;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.5);
+}
+
+header h1 {
+    font-size: 1.5rem;
+    color: var(--accent);
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.subtitle {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 30px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 15px;
+}
+
+.control-group {
+    margin-bottom: 25px;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.control-group h2 {
+    font-size: 1rem;
+    margin-bottom: 15px;
+    color: #fff;
+    border-left: 3px solid var(--accent);
+    padding-left: 8px;
+}
+
+.input-row {
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.input-row label {
+    font-size: 0.85rem;
+    margin-bottom: 5px;
+    color: var(--text-secondary);
+}
+
+.input-row input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+.input-row span {
+    font-size: 0.8rem;
+    text-align: right;
+    margin-top: 3px;
+    font-family: monospace;
+    color: var(--accent);
+}
+
+.toggle-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.toggle-row input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+#state-log {
+    width: 100%;
+    height: 120px;
+    background: #000;
+    color: #0f0;
+    border: 1px solid var(--border-color);
+    padding: 10px;
+    font-family: monospace;
+    font-size: 0.8rem;
+    border-radius: 4px;
+    resize: none;
+}
+
+.help-text {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background-color: var(--border-color);
+    color: var(--text-primary);
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+button:hover {
+    background-color: var(--accent);
+    color: #000;
+}
+
+/* 3D Canvas Area */
+.canvas-container {
+    flex: 1;
+    position: relative;
+}
+
+#three-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* TFT Display Overlay */
+.sim-display-overlay {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    width: 324px;
+    background: #111;
+    border: 2px solid #333;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.8);
+    overflow: hidden;
+    z-index: 20;
+}
+
+.tft-header {
+    background: #222;
+    color: #888;
+    font-size: 10px;
+    text-align: center;
+    padding: 4px 0;
+    font-family: sans-serif;
+    letter-spacing: 1px;
+    border-bottom: 1px solid #333;
+}
+
+#tft-canvas {
+    display: block;
+    background: #0017; /* Navy blue matching original */
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .app-container {
+        flex-direction: column;
+    }
+    .control-panel {
+        width: 100%;
+        height: 40vh;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+    .canvas-container {
+        height: 60vh;
+    }
+    .sim-display-overlay {
+        bottom: 10px;
+        right: 10px;
+        transform: scale(0.7);
+        transform-origin: bottom right;
+    }
+}

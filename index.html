@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SonicRange 3D Hardware Simulator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Left Panel: Control Dashboard -->
+        <aside class="control-panel">
+            <header>
+                <h1>SonicRange 3D Simulator</h1>
+                <p class="subtitle">ESP32 Hardware & Logic Previewer</p>
+            </header>
+
+            <section class="control-group">
+                <!-- Simulation parameters are now hardcoded to match C++ firmware -->
+                <div class="input-row toggle-row">
+                    <label for="pause-toggle">Pause Sweep:</label>
+                    <input type="checkbox" id="pause-toggle">
+                </div>
+            </section>
+
+            <section class="control-group">
+                <h2>State Machine Log</h2>
+                <textarea id="state-log" readonly placeholder="System initialized..."></textarea>
+            </section>
+
+            <section class="control-group">
+                <h2>Instructions</h2>
+                <p class="help-text">
+                    - <strong>Left Click + Drag:</strong> Rotate Camera <br>
+                    - <strong>Right Click + Drag:</strong> Pan Camera <br>
+                    - <strong>Scroll:</strong> Zoom <br>
+                    - <strong>Click on Grid:</strong> Place an obstacle <br>
+                    - <strong>Click on Obstacle:</strong> Resize it
+                </p>
+                <button id="clear-obstacles">Clear Obstacles</button>
+            </section>
+        </aside>
+
+        <!-- Right Panel: 3D Canvas -->
+        <main class="canvas-container">
+            <div id="three-canvas"></div>
+            
+            <!-- Simulated TFT Display Overlay -->
+            <div class="sim-display-overlay">
+                <div class="tft-header">ILI9341 OUTPUT</div>
+                <canvas id="tft-canvas" width="320" height="240"></canvas>
+            </div>
+        </main>
+    </div>
+
+    <!-- Three.js and OrbitControls -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/TransformControls.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
